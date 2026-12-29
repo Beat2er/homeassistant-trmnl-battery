@@ -124,11 +124,13 @@ class TrmnlOptionsFlowHandler(config_entries.OptionsFlow):
     async def async_step_init(self, user_input=None):
         errors = {}
         # `self.config_entry` is provided by Home Assistant (read-only property).
-        current_api_base_url = self.config_entry.data.get(CONF_API_BASE_URL, DEFAULT_API_BASE_URL)
-        current_scan_interval = self.config_entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
+        settings = {**self.config_entry.data, **self.config_entry.options}
+        current_api_base_url = settings.get(CONF_API_BASE_URL, DEFAULT_API_BASE_URL)
+        current_scan_interval = settings.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
 
         if user_input is not None:
-            updated_data = self.config_entry.data.copy()
+            # Only the editable settings; the API key stays in the entry's data.
+            updated_data = {CONF_API_BASE_URL: current_api_base_url}
             needs_main_api_validation = False
 
             # Process API Base URL

@@ -36,6 +36,10 @@ Add the integration via Settings, Devices & Services, "+ Add Integration", then 
 
 > **Note:** Do not confuse the account **API Key** (`user_...`, from [trmnl.com/account](https://trmnl.com/account)) with a device's **API Key / Access Token** shown on the per-device developer page (`.../devices/<device_id>/developer/edit`). They are different credentials; this integration needs the account key, and a per-device key will not work.
 
+### Self-hosted server (Terminus)
+
+[Terminus](https://github.com/usetrmnl/terminus) works as well. Set **API Base URL** to your server (for example `http://terminus.local:2300`) and enter a Terminus API access token as **API Key**. The Developer Edition add-on is not needed, and the logged warning that the key does not start with `user_` can be ignored.
+
 ## Entities
 
 For each TRMNL device the integration creates:
