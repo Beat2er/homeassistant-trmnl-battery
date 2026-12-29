@@ -33,8 +33,10 @@ async def async_setup(hass: HomeAssistant, config: dict):
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     """Set up TRMNL from a config entry."""
     api_key = entry.data[CONF_API_KEY]
-    api_base_url = entry.data.get(CONF_API_BASE_URL, DEFAULT_API_BASE_URL)
-    scan_interval = entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
+    # Values changed via "Configure" are stored in options and win over the initial setup.
+    settings = {**entry.data, **entry.options}
+    api_base_url = settings.get(CONF_API_BASE_URL, DEFAULT_API_BASE_URL)
+    scan_interval = settings.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
 
     client = TrmnlApiClient(api_key, api_base_url)
 
@@ -83,5 +85,4 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
 
 async def async_reload_entry(hass: HomeAssistant, entry: ConfigEntry):
     """Reload config entry."""
-    await async_unload_entry(hass, entry)
-    await async_setup_entry(hass, entry)
+    await hass.config_entries.async_reload(entry.entry_id)
